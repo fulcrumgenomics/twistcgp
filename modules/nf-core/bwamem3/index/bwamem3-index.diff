@@ -16,16 +16,16 @@ Changes in 'bwamem3/index/meta.yml':
 Changes in 'bwamem3/index/main.nf':
 --- modules/nf-core/bwamem3/index/main.nf
 +++ modules/nf-core/bwamem3/index/main.nf
-@@ -1,7 +1,6 @@
- process BWAMEM3_INDEX {
+@@ -2,6 +2,8 @@
      tag "${meta.id}"
--    // NOTE bwa-mem3 builds an FM-index with libsais; peak memory scales with the reference size.
--    memory { 280.MB * Math.ceil(fasta.size() / 10000000) * task.attempt }
-+    label 'process_high'
+     // NOTE bwa-mem3 builds an FM-index with libsais; peak memory scales with the reference size.
+     memory { 280.MB * Math.ceil(fasta.size() / 10000000) * task.attempt }
++    cpus 12
++    time { 16.h * task.attempt }
  
      conda "${moduleDir}/environment.yml"
      container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-@@ -35,7 +34,6 @@
+@@ -35,7 +37,6 @@
      def prefix = task.ext.prefix ?: "${fasta}"
      """
      mkdir bwamem3

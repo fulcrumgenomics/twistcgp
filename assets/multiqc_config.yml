@@ -18,9 +18,11 @@ export_plots: true
 
 disable_version_detection: true
 
+# chelae's JSON is parsed by the fastp module, which otherwise names samples after the input FASTQs.
+use_filename_as_sample_name:
+  - fastp
+
 extra_fn_clean_exts:
   - ".chelae"
-  # DEDUPBAM names its metrics off the BAM (`<id>.mapped.dup_marked.*`), so both are
-  # trimmed to leave `<id>`, matching the `meta.id` names the other modules emit.
+  # DEDUPBAM names its metrics `<id>.mapped.dup_marked.*`; truncating at `.mapped` leaves `<id>`.
   - ".mapped"
-  - ".dup_marked"
