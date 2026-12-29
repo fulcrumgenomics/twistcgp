@@ -19,7 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- `<sample>.mapped.bam`, `*.fail.fastq.gz`, and the sequencing-artifact and quality-yield metrics are no longer published
+- `<sample>.mapped.bam` and its index, and fastp's `*.fail.fastq.gz`, HTML, and log files, are no longer published
+- Sequencing-artifact and quality-yield metrics are no longer computed
 
 ### Fixed
 
