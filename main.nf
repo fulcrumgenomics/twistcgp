@@ -150,12 +150,11 @@ workflow FULCRUMGENOMICS_TWISTCGP {
     dict = params.dict
         ? channel.fromPath(params.dict).map { path -> [[id: 'dict'], path] }.collect()
         : PREPARE_GENOME.out.dict
-    fasta_fai = params.fasta_fai
+    // A gzipped FASTA is decompressed, so a supplied .fai (named for the .gz) and .gzi no longer apply.
+    fasta_fai = params.fasta_fai && !params.fasta.endsWith('.gz')
         ? channel.fromPath(params.fasta_fai).map { path -> [[id: 'fai'], path] }.collect()
         : PREPARE_GENOME.out.fasta_fai
-    fasta_gzi = params.fasta_gzi
-        ? channel.fromPath(params.fasta_gzi).map { path -> [[id: 'gzi'], path] }.collect()
-        : (file(params.fasta).getExtension() == 'gz' ? PREPARE_GENOME.out.fasta_gzi : channel.value([[id: "gzi"], []]))
+    fasta_gzi = channel.value([[id: 'gzi'], []])
     bwa = params.bwa
         ? channel.fromPath(params.bwa).map { path -> [[id: 'bwa'], path] }.collect()
         : PREPARE_GENOME.out.bwa
@@ -214,7 +213,7 @@ workflow FULCRUMGENOMICS_TWISTCGP {
         pon_cnn,
         bwa,
         dict,
-        fasta,
+        PREPARE_GENOME.out.fasta,
         fasta_fai,
         fasta_gzi,
         ch_pop_germline_resource,

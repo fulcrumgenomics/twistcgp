@@ -77,10 +77,6 @@ input:
         type: file
         description: BWA genome index files
         pattern: "Directory containing BWA index *.{amb,ann,bwt,pac,sa}"
-  - - sort_type:
-        type: string
-        description: True to sort the output in template-coordinate order, otherwise don't sort
-        pattern: "{none,template-coordinate,coordinate}"
 
 output:
   - bam:
@@ -91,32 +87,8 @@ output:
             e.g. `[ id:'sample1', single_end:false ]`
       - "*.bam":
           type: file
-          description: Optionally sorted aligned BAM file
+          description: Aligned BAM file in template-coordinate order
           pattern: "*.bam"
-  - bai:
-      - meta:
-          type: map
-          description: |
-            Groovy Map containing sample information
-            e.g. `[ id:'sample1', single_end:false ]`
-      - "*.bai":
-          type: file
-          description: Optional BAI file output if sort_type == coordinate
-          pattern: "*.{bai}"
-  - bam_bai:
-      - meta:
-          type: map
-          description: |
-            Groovy Map containing sample information
-            e.g. `[ id:'sample1', single_end:false ]`
-      - "*.mapped.bam":
-          type: file
-          description: Sorted aligned BAM, emitted together with its index when sort_type == coordinate
-          pattern: "*.mapped.bam"
-      - "*.mapped.bam.bai":
-          type: file
-          description: BAI index emitted alongside the BAM when sort_type == coordinate
-          pattern: "*.mapped.bam.bai"
   - versions_bwamem3:
       - - "${task.process}":
             type: string
