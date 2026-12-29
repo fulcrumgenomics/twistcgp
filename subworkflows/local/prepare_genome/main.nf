@@ -8,6 +8,7 @@
 // Condition is based on params.step and params.tools
 // If and extra condition exists, it's specified in comments
 
+include { GUNZIP } from '../../../modules/nf-core/gunzip/main'
 include { BWAMEM3_INDEX } from '../../../modules/nf-core/bwamem3/index/main'
 include { SAMTOOLS_FAIDX } from '../../../modules/nf-core/samtools/faidx/main'
 include { SAMTOOLS_DICT } from '../../../modules/nf-core/samtools/dict/main'
@@ -21,13 +22,20 @@ workflow PREPARE_GENOME {
     main:
     versions = channel.empty()
 
-    BWAMEM3_INDEX(fasta)
+    // Decompress up front: fgumi and riker cannot use a .gz reference with the staged .dict and .fai.
+    GUNZIP(fasta.filter { _meta, path -> path.extension == 'gz' })
+    ch_fasta = fasta
+        .filter { _meta, path -> path.extension != 'gz' }
+        .mix(GUNZIP.out.gunzip)
+        .collect()
+
+    BWAMEM3_INDEX(ch_fasta)
     // If aligner is bwa-mem
-    SAMTOOLS_FAIDX(fasta, [[id: 'no_fai'], []], false)
-    SAMTOOLS_DICT(fasta)
+    SAMTOOLS_FAIDX(ch_fasta, [[id: 'no_fai'], []], false)
+    SAMTOOLS_DICT(ch_fasta)
 
     if (use_msi_pro) {
-        MSISENSORPRO_SCAN(fasta)
+        MSISENSORPRO_SCAN(ch_fasta)
     }
     msi_scan = use_msi_pro
         ? MSISENSORPRO_SCAN.out.list
@@ -39,10 +47,10 @@ workflow PREPARE_GENOME {
     versions = versions.mix(SAMTOOLS_FAIDX.out.versions)
 
     emit:
+    fasta = ch_fasta // channel: [ val(meta), path(uncompressed fasta) ]
     bwa = BWAMEM3_INDEX.out.index.collect() // path: bwa/*
     dict = SAMTOOLS_DICT.out.dict.collect() // path: genome.fasta.dict
     fasta_fai = SAMTOOLS_FAIDX.out.fai.collect() // path: genome.fasta.fai
-    fasta_gzi = SAMTOOLS_FAIDX.out.gzi.collect() // path: genome.fasta.gz.gzi
     msi_scan = msi_scan.collect() // path: genome.msisensor_scan.list
     versions // channel: [ versions.yml ]
 }

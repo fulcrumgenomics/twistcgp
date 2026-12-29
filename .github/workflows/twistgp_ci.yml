@@ -40,6 +40,11 @@ jobs:
             test_name: "test"
             reference: "fasta_fai"
             args: "--fasta_fai assets/test-data/reference.fa.fai"
+          - NXF_VER: "25.04.0"
+            profile: "docker"
+            test_name: "test"
+            reference: "fasta_gz"
+            args: "--fasta assets/test-data/reference.fa.gz --fasta_fai assets/test-data/reference.fa.fai"
     steps:
       - name: Check out pipeline code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -88,6 +93,7 @@ jobs:
       - name: "Run pipeline with test data ${{ matrix.NXF_VER }} | ${{ matrix.test_name }} | ${{ matrix.profile }}"
         continue-on-error: ${{ matrix.NXF_VER == 'latest-everything' }}
         run: |
+          gzip -k assets/test-data/reference.fa
           nextflow run ${GITHUB_WORKSPACE} -profile ${{ matrix.test_name }},${{ matrix.profile }} --outdir ./results ${{ matrix.args }}
           # Nextflow exits 0 when an empty channel skips a process, so check that these ran for all 4 samples.
           for process in RIKER_MULTI PERBASE; do

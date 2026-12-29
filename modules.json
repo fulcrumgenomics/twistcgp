@@ -79,6 +79,11 @@
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/gatk4/mutect2/gatk4-mutect2.diff"
                     },
+                    "gunzip": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
                     "msisensor2/msi": {
                         "branch": "master",
                         "git_sha": "1c4ba174446aa5777727611d0e63dae2fd91be3c",
