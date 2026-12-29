@@ -235,14 +235,14 @@
                     "fa_icon": "fas fa-file",
                     "exists": true,
                     "description": "Path to FASTA dictionary file.",
-                    "help_text": "**NB** If none provided, will be generated automatically from the FASTA reference. Combine with `--save_reference` to save for future runs.",
+                    "help_text": "**NB** If none provided, will be generated automatically from the FASTA reference. Combine with `--save_reference` to save for future runs. Ignored for a gzipped FASTA, which is decompressed and re-indexed.",
                     "hidden": true
                 },
                 "fasta_fai": {
                     "type": "string",
                     "fa_icon": "fas fa-file",
                     "exists": true,
-                    "help_text": "**NB** If none provided, will be generated automatically from the FASTA reference. Combine with `--save_reference` to save for future runs.",
+                    "help_text": "**NB** If none provided, will be generated automatically from the FASTA reference. Combine with `--save_reference` to save for future runs. Ignored for a gzipped FASTA, which is decompressed and re-indexed.",
                     "description": "Path to FASTA reference index.",
                     "hidden": true
                 },
@@ -250,7 +250,7 @@
                     "type": "string",
                     "fa_icon": "fas fa-file",
                     "exists": true,
-                    "help_text": "**NB** If none provided, will be generated automatically from the FASTA reference. Combine with `--save_reference` to save for future runs.",
+                    "help_text": "No longer needed and has no effect: a gzipped FASTA is decompressed before use.",
                     "description": "Path to FASTA reference .gzi index for gzipped fasta reference only.",
                     "hidden": true
                 },

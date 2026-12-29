@@ -53,7 +53,6 @@ workflow TWISTCGP {
     ch_dict // channel: val(reference meta), path(reference .dict file)
     ch_fasta // channel: val(reference meta), path(reference FASTA file)
     ch_fasta_fai // channel: val(reference meta), path(reference .fai file)
-    ch_fasta_gzi // channel: val(reference meta), path(reference .gzi file)
     ch_pop_germline_resource // channel [optional]: val(reference_meta), path(germline_resource VCF)
     ch_pop_germline_resource_tbi // channel [optional]: val(reference_meta), path(germline_resource VCF index)
     ch_pon_vcf // channel [optional]: val(reference_meta), path(panel_of_normals VCF)
@@ -123,7 +122,7 @@ workflow TWISTCGP {
         ch_bams_and_targets,
         ch_fasta,
         ch_fasta_fai,
-        ch_fasta_gzi,
+        [[id: 'gzi'], []],
         ch_dict,
         ch_pop_germline_resource.map { _meta, vcf -> vcf },
         ch_pop_germline_resource_tbi.map { _meta, tbi -> tbi },

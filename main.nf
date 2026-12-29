@@ -128,6 +128,17 @@ workflow FULCRUMGENOMICS_TWISTCGP {
     // Initialize fasta file with meta map:
     fasta = params.fasta ? channel.fromPath(params.fasta).map { path -> [[id: path.baseName], path] }.collect() : channel.empty()
 
+    def fasta_is_gz = params.fasta.endsWith('.gz')
+    if (fasta_is_gz && params.dict) {
+        log.warn("--dict is ignored for a gzipped FASTA, which is decompressed and re-indexed.")
+    }
+    if (fasta_is_gz && params.fasta_fai) {
+        log.warn("--fasta_fai is ignored for a gzipped FASTA, which is decompressed and re-indexed.")
+    }
+    if (params.fasta_gzi) {
+        log.warn("--fasta_gzi has no effect: a gzipped FASTA is decompressed before use.")
+    }
+
     //
     // WORKFLOW: build indexes if needed
     //
@@ -147,15 +158,12 @@ workflow FULCRUMGENOMICS_TWISTCGP {
 
     // Gather built indices or get them from the params
     // Built from the fasta file:
-    dict = params.dict
+    dict = params.dict && !fasta_is_gz
         ? channel.fromPath(params.dict).map { path -> [[id: 'dict'], path] }.collect()
         : PREPARE_GENOME.out.dict
-    fasta_fai = params.fasta_fai
+    fasta_fai = params.fasta_fai && !fasta_is_gz
         ? channel.fromPath(params.fasta_fai).map { path -> [[id: 'fai'], path] }.collect()
         : PREPARE_GENOME.out.fasta_fai
-    fasta_gzi = params.fasta_gzi
-        ? channel.fromPath(params.fasta_gzi).map { path -> [[id: 'gzi'], path] }.collect()
-        : (file(params.fasta).getExtension() == 'gz' ? PREPARE_GENOME.out.fasta_gzi : channel.value([[id: "gzi"], []]))
     bwa = params.bwa
         ? channel.fromPath(params.bwa).map { path -> [[id: 'bwa'], path] }.collect()
         : PREPARE_GENOME.out.bwa
@@ -214,9 +222,8 @@ workflow FULCRUMGENOMICS_TWISTCGP {
         pon_cnn,
         bwa,
         dict,
-        fasta,
+        PREPARE_GENOME.out.fasta,
         fasta_fai,
-        fasta_gzi,
         ch_pop_germline_resource,
         ch_pop_germline_resource_tbi,
         ch_pon_vcf,
