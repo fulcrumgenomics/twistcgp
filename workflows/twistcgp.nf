@@ -336,12 +336,14 @@ workflow TWISTCGP {
     //
     // MODULE: RIKER_MULTI
     //
+    // Not a join: a user-supplied --fasta_fai has a different meta from the FASTA.
+    ch_fasta_with_fai = ch_fasta.combine(ch_fasta_fai).map { meta, fasta, _meta2, fai -> [meta, fasta, fai] }.first()
     ch_riker_bam = ch_bam_and_index.map { meta, bam, bai ->
         tuple(meta, bam, bai, [], [], [], [], baits[1], targets[1], [], [], [])
     }
     RIKER_MULTI(
         ch_riker_bam,
-        ch_fasta.join(ch_fasta_fai).first(),
+        ch_fasta_with_fai,
     )
     ch_multiqc_files = ch_multiqc_files.mix(
         RIKER_MULTI.out.alignment_metrics.collect { _meta, metric -> metric },
@@ -358,7 +360,7 @@ workflow TWISTCGP {
     //
     // MODULE: PERBASE
     //
-    PERBASE(ch_bam_and_index, ch_fasta.join(ch_fasta_fai).first())
+    PERBASE(ch_bam_and_index, ch_fasta_with_fai)
     ch_versions = ch_versions.mix(PERBASE.out.versions.first())
 
     //
