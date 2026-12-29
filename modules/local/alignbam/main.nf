@@ -31,7 +31,7 @@ process ALIGNBAM {
 
     """
     # The real path to the BWA index prefix
-    BWA_INDEX_PREFIX=`find -L ./ -name "*.amb" | sed 's/.amb//'`
+    BWA_INDEX_PREFIX=`find -L ./ -name "*.amb" | sed 's/\\.amb\$//'`
 
     # fgumi fastq's default --bwa-chunk-size (150M) sizes its output buffer to match bwa mem -K below; keep the two in sync.
     fgumi fastq --input ${unmapped_bam} --threads ${task.cpus} ${fgumi_fastq_args} \\

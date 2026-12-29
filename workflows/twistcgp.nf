@@ -346,15 +346,16 @@ workflow TWISTCGP {
         ch_fasta_with_fai,
     )
     ch_multiqc_files = ch_multiqc_files.mix(
-        RIKER_MULTI.out.alignment_metrics.collect { _meta, metric -> metric },
-        RIKER_MULTI.out.base_dist.collect { _meta, metric -> metric },
-        RIKER_MULTI.out.mean_qual.collect { _meta, metric -> metric },
-        RIKER_MULTI.out.qual_dist.collect { _meta, metric -> metric },
-        RIKER_MULTI.out.gcbias_detail.collect { _meta, metric -> metric },
-        RIKER_MULTI.out.gcbias_summary.collect { _meta, metric -> metric },
-        RIKER_MULTI.out.isize_metrics.collect { _meta, metric -> metric },
-        RIKER_MULTI.out.isize_histogram.collect { _meta, metric -> metric },
-        RIKER_MULTI.out.hybcap_metrics.collect { _meta, metric -> metric },
+        RIKER_MULTI.out.alignment_metrics.mix(
+            RIKER_MULTI.out.base_dist,
+            RIKER_MULTI.out.mean_qual,
+            RIKER_MULTI.out.qual_dist,
+            RIKER_MULTI.out.gcbias_detail,
+            RIKER_MULTI.out.gcbias_summary,
+            RIKER_MULTI.out.isize_metrics,
+            RIKER_MULTI.out.isize_histogram,
+            RIKER_MULTI.out.hybcap_metrics,
+        ).map { _meta, metric -> metric }
     )
 
     //
