@@ -85,10 +85,10 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - "*.bam":
+      - "*.mapped.bam":
           type: file
           description: Aligned BAM file in template-coordinate order
-          pattern: "*.bam"
+          pattern: "*.mapped.bam"
   - versions_bwamem3:
       - - "${task.process}":
             type: string

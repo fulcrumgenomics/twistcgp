@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced `samtools fastq` with `fgumi fastq` ([#131](https://github.com/fulcrumgenomics/twistcgp/pull/131))
 - Replaced `picard/markduplicates` and `samtools sort` with `fgumi dedup` and `fgumi sort` ([#135](https://github.com/fulcrumgenomics/twistcgp/pull/135))
 - Insert-size metrics now exclude duplicate reads
-- Gzipped `--fasta` files are decompressed before use; `--fasta_gzi` no longer has any effect
+- Gzipped `--fasta` files are decompressed before use; `--dict` and `--fasta_fai` are then ignored, and `--fasta_gzi` no longer has any effect
 
 ### Removed
 

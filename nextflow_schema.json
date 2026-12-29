@@ -235,7 +235,7 @@
                     "fa_icon": "fas fa-file",
                     "exists": true,
                     "description": "Path to FASTA dictionary file.",
-                    "help_text": "**NB** If none provided, will be generated automatically from the FASTA reference. Combine with `--save_reference` to save for future runs.",
+                    "help_text": "**NB** If none provided, will be generated automatically from the FASTA reference. Combine with `--save_reference` to save for future runs. Ignored for a gzipped FASTA, which is decompressed and re-indexed.",
                     "hidden": true
                 },
                 "fasta_fai": {
