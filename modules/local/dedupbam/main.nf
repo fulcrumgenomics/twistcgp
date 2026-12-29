@@ -44,6 +44,7 @@ process DEDUPBAM {
             --input - \\
             --output ${prefix}.bam \\
             --order coordinate \\
+            --tmp-dir . \\
             --threads ${task.cpus} \\
             ${fgumi_sort_args}
 

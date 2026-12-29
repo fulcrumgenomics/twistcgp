@@ -8,7 +8,7 @@ dependencies:
   - bioconda::bwa-mem3=0.8.0
   - bioconda::fgumi=0.5.0
   # The micromamba amazon2023 base image Wave builds on is minimal and lacks
-  # findutils/coreutils; the alignbam script needs `find` and the coreutils
-  # used in the versions block, so pull them in explicitly.
+  # findutils/coreutils; the script needs `find`, and
+  # Nextflow's eval() version capture needs `cat` and `tr`.
   - conda-forge::findutils=4.10.0
   - conda-forge::coreutils=9.5

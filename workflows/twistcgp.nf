@@ -103,7 +103,7 @@ workflow TWISTCGP {
     //
     // MODULE: Run ALIGNBAM
     //
-    ALIGNBAM(FGUMI_EXTRACT.out.bam, ch_fasta, ch_fasta_fai, ch_dict, ch_bwa, "template-coordinate")
+    ALIGNBAM(FGUMI_EXTRACT.out.bam, ch_fasta, ch_fasta_fai, ch_dict, ch_bwa)
 
     //
     // MODULE: DEDUPBAM (mark duplicates by position; see --no-umi in modules.config)
