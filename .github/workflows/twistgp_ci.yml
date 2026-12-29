@@ -44,7 +44,7 @@ jobs:
             profile: "docker"
             test_name: "test"
             reference: "fasta_gz"
-            args: "--fasta assets/test-data/reference.fa.gz"
+            args: "--fasta assets/test-data/reference.fa.gz --fasta_fai assets/test-data/reference.fa.fai"
     steps:
       - name: Check out pipeline code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
