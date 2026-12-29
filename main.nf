@@ -150,7 +150,6 @@ workflow FULCRUMGENOMICS_TWISTCGP {
     dict = params.dict
         ? channel.fromPath(params.dict).map { path -> [[id: 'dict'], path] }.collect()
         : PREPARE_GENOME.out.dict
-    // A gzipped FASTA is decompressed, so a supplied .fai (named for the .gz) and .gzi no longer apply.
     fasta_fai = params.fasta_fai && !params.fasta.endsWith('.gz')
         ? channel.fromPath(params.fasta_fai).map { path -> [[id: 'fai'], path] }.collect()
         : PREPARE_GENOME.out.fasta_fai

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Replaced `fastp` with `chelae/trim` ([#112](https://github.com/fulcrumgenomics/twistcgp/pull/112))
 - Replaced `picard/collectmultiplemetrics` and `picard/collecthsmetrics` with `riker/multi` ([#110](https://github.com/fulcrumgenomics/twistcgp/pull/110))
-- Replaced `bwa-mem2` with `bwa-mem3` for indexing and alignment; existing `bwa-mem2` indexes still work ([#125](https://github.com/fulcrumgenomics/twistcgp/pull/125))
+- Replaced `bwa-mem2` with `bwa-mem3` for indexing and alignment ([#125](https://github.com/fulcrumgenomics/twistcgp/pull/125))
 - Replaced `fgbio/fastqtobam` with `fgumi/extract` ([#113](https://github.com/fulcrumgenomics/twistcgp/pull/113))
 - Replaced `fgbio ZipperBams` with `fgumi zipper` ([#132](https://github.com/fulcrumgenomics/twistcgp/pull/132))
 - Replaced `samtools fastq` with `fgumi fastq` ([#131](https://github.com/fulcrumgenomics/twistcgp/pull/131))

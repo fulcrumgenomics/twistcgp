@@ -1,6 +1,6 @@
 # Steps to Generate a bwa-mem3 index
 
-1. Install [bwa-mem3](https://github.com/fg-labs/bwa-mem3), using the same version as the pipeline. An existing `bwa-mem2` index also works and does not need rebuilding.
+1. Install [bwa-mem3](https://github.com/fg-labs/bwa-mem3), using the same version as the pipeline.
 
 ```console
 mamba install -c conda-forge -c bioconda bwa-mem3=0.8.0
