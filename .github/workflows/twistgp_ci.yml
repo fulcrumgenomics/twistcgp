@@ -18,9 +18,10 @@ concurrency:
 
 jobs:
   test:
-    name: "Run pipeline with test data (${{ matrix.NXF_VER }} | ${{ matrix.test_name }} | ${{ matrix.profile }})"
-    runs-on: ubuntu-latest
+    name: "Run pipeline with test data (${{ matrix.NXF_VER }} | ${{ matrix.test_name }} | ${{ matrix.profile }} | ${{ matrix.reference }})"
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         NXF_VER:
           - "25.04.0"
@@ -31,11 +32,25 @@ jobs:
           - "singularity"
         test_name:
           - "test"
+        reference:
+          - "fasta"
+        include:
+          - NXF_VER: "25.04.0"
+            profile: "docker"
+            test_name: "test"
+            reference: "fasta_fai"
+            args: "--fasta_fai assets/test-data/reference.fa.fai"
     steps:
       - name: Check out pipeline code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         with:
           fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
 
       - name: Set up Nextflow
         uses: nf-core/setup-nextflow@561fcfc7146dcb12e3871909b635ab092a781f34 # v2
@@ -73,4 +88,8 @@ jobs:
       - name: "Run pipeline with test data ${{ matrix.NXF_VER }} | ${{ matrix.test_name }} | ${{ matrix.profile }}"
         continue-on-error: ${{ matrix.NXF_VER == 'latest-everything' }}
         run: |
-          nextflow run ${GITHUB_WORKSPACE} -profile ${{ matrix.test_name }},${{ matrix.profile }} --outdir ./results
+          nextflow run ${GITHUB_WORKSPACE} -profile ${{ matrix.test_name }},${{ matrix.profile }} --outdir ./results ${{ matrix.args }}
+          # Nextflow exits 0 when an empty channel skips a process, so check that these ran.
+          for process in RIKER_MULTI PERBASE; do
+            grep -q "${process} .*COMPLETED" results/pipeline_info/execution_trace_*.txt || { echo "::error::${process} did not run"; exit 1; }
+          done
