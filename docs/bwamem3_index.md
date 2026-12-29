@@ -1,6 +1,10 @@
 # Steps to Generate a bwa-mem3 index
 
-1. Install bwa-mem3 which is available directly from [github.com/fg-labs/bwa-mem3](https://github.com/fg-labs/bwa-mem3).
+1. Install [bwa-mem3](https://github.com/fg-labs/bwa-mem3), using the same version as the pipeline.
+
+```console
+mamba install -c conda-forge -c bioconda bwa-mem3=0.8.0
+```
 
 2. Download the reference genome from GIAB, [fasta.gz link](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/references/GRCh38/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz).
 
