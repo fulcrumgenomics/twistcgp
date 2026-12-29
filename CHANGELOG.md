@@ -7,28 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Replaced `fastp` with `chelae/trim` (CHELAE_TRIM) for adapter and quality trimming ([#112](https://github.com/fulcrumgenomics/twistcgp/pull/112))
-- Replaced `picard/collectmultiplemetrics` and `picard/collecthsmetrics` with `riker/multi` (RIKER_MULTI) for metrics collection ([#110](https://github.com/fulcrumgenomics/twistcgp/pull/110))
-- Replaced the `bwamem2/index` nf-core module with `bwamem3/index` for reference genome indexing ([#125](https://github.com/fulcrumgenomics/twistcgp/pull/125))
-- ALIGNBAM now aligns with `bwa-mem3 mem` instead of `bwa-mem2` ([#125](https://github.com/fulcrumgenomics/twistcgp/pull/125))
-- Replaced `fgbio/fastqtobam` with `fgumi/extract` (FGUMI_EXTRACT) for FASTQ to unmapped BAM conversion ([#113](https://github.com/fulcrumgenomics/twistcgp/pull/113))
-- Replaced `fgbio ZipperBams` with `fgumi zipper` in ALIGNBAM, streamed straight into sort; fgbio and its Java runtime are no longer used ([#132](https://github.com/fulcrumgenomics/twistcgp/pull/132))
-- Replaced `samtools fastq` with `fgumi fastq` in ALIGNBAM ([#131](https://github.com/fulcrumgenomics/twistcgp/pull/131))
-- Replaced `picard/markduplicates` with `fgumi dedup` in a new local DEDUPBAM module, and `samtools sort` with `fgumi sort`; picard is no longer used for duplicate marking, and samtools only indexes the result ([#135](https://github.com/fulcrumgenomics/twistcgp/pull/135))
-- Insert-size metrics now exclude duplicate reads, so they are not comparable with 2.0.0: `riker` reads the duplicate-marked BAM, whereas Picard read the BAM before duplicate marking
-- A gzipped `--fasta` is now decompressed before use. `--fasta_gzi` therefore has no effect, and `--fasta_fai` is ignored for a gzipped FASTA
-- `--bwa` accepts an index built with either `bwa-mem3` or `bwa-mem2`
+- Replaced `fastp` with `chelae/trim` ([#112](https://github.com/fulcrumgenomics/twistcgp/pull/112))
+- Replaced `picard/collectmultiplemetrics` and `picard/collecthsmetrics` with `riker/multi` ([#110](https://github.com/fulcrumgenomics/twistcgp/pull/110))
+- Replaced `bwa-mem2` with `bwa-mem3` for indexing and alignment; existing `bwa-mem2` indexes still work ([#125](https://github.com/fulcrumgenomics/twistcgp/pull/125))
+- Replaced `fgbio/fastqtobam` with `fgumi/extract` ([#113](https://github.com/fulcrumgenomics/twistcgp/pull/113))
+- Replaced `fgbio ZipperBams` with `fgumi zipper` ([#132](https://github.com/fulcrumgenomics/twistcgp/pull/132))
+- Replaced `samtools fastq` with `fgumi fastq` ([#131](https://github.com/fulcrumgenomics/twistcgp/pull/131))
+- Replaced `picard/markduplicates` and `samtools sort` with `fgumi dedup` and `fgumi sort` ([#135](https://github.com/fulcrumgenomics/twistcgp/pull/135))
+- Insert-size metrics now exclude duplicate reads
+- Gzipped `--fasta` files are decompressed before use; `--fasta_gzi` no longer has any effect
 
 ### Removed
 
-- `<sample>.mapped.bam` and its index are no longer published; use `<sample>.mapped.dup_marked.bam`
-- Reads rejected during trimming (`*.fail.fastq.gz`) are no longer saved
-- Sequencing-artifact and quality-yield metrics are no longer produced; `riker` has no equivalent collectors
+- `<sample>.mapped.bam`, `*.fail.fastq.gz`, and the sequencing-artifact and quality-yield metrics are no longer published
 
 ### Fixed
 
-- `RIKER_MULTI` and `PERBASE` are no longer silently skipped when `--fasta_fai` is supplied
-- ALIGNBAM now runs under Singularity: `findutils` and `coreutils` are added to the container, so `find`/`cat`/`touch` are present in the conda-only Singularity image (which has no base OS)
+- `RIKER_MULTI` and `PERBASE` are no longer skipped when `--fasta_fai` is supplied
+- ALIGNBAM now runs under Singularity
 
 ## 2.0.0 - 2026-08-26
 
